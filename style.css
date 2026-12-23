@@ -1,0 +1,336 @@
+/* 1. 전체 기본값 */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: 'Noto Sans KR', sans-serif;  /* 본문 글꼴 */
+  font-size: 16px;
+  font-weight: 400;
+  color: #2A2724;               /* 글자 */
+  background-color: #F5F1EA;    /* 배경 */
+  line-height: 1.7;             /* 줄간격 170% */
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 2. 헤더 */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 80px;           /* PC 좌우 80px */
+  border-bottom: 1px solid #E2DCD2;  /* 선 */
+}
+.logo {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+nav {
+  display: flex;
+  gap: 40px;                    /* 메뉴 사이 */
+}
+nav a:hover {
+  color: #A65A3A;               /* 포인트 */
+}
+
+/* ☰ 버튼: PC에서는 숨김 */
+.menu-button {
+  display: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: 28px;   /* DESIGN.md의 h3 크기 */
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* 3. 섹션 공통 */
+section {
+  padding: 120px 80px;          /* 섹션 위아래 120px, PC 좌우 80px */
+}
+h1, h2, h3 {
+  font-family: 'Noto Serif KR', serif;  /* 제목 글꼴 */
+  font-weight: 700;
+}
+h1 {
+  font-size: 56px;
+  line-height: 1.3;             /* 줄간격 130% */
+  margin: 0 0 20px;
+}
+h2 {
+  font-size: 36px;
+  margin: 0 0 64px;
+}
+h3 {
+  font-size: 28px;
+}
+
+/* 첫 화면과 작업 구역: 같은 고정 배경 사진 */
+.intro,
+.works {
+  background-image: url("images/work-04.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;         /* 스크롤해도 배경은 제자리 */
+}
+/* 첫 화면: 화면을 꽉 채우고 글은 세로 가운데 */
+.intro {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+/* 작업 구역: 반투명 판 */
+.works {
+  position: relative;
+  isolation: isolate;                   /* 판을 이 구역 안에서만 깔기 위해 */
+}
+.works::before {
+  content: "";
+  position: absolute;
+  inset: 40px;                          /* 사진이 판 둘레로 40px 보임 */
+  z-index: -1;                          /* 글과 작업 사진 뒤에 깔기 */
+  background-color: rgba(245, 241, 234, 0.85);  /* 배경색 #F5F1EA를 반투명하게 */
+}
+
+/* 4. 작업 카드 */
+.work-list {
+  display: grid;
+  grid-template-columns: 1fr;   /* 작업이 세로로 한 줄씩 */
+  gap: 96px;                    /* 작업 사이 */
+}
+.work {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);  /* 사진 | 글 */
+  column-gap: 64px;             /* 사진과 글 사이 */
+}
+.work-photo {
+  grid-row: 1 / span 2;         /* 사진이 글 두 줄 높이를 차지 */
+  border-radius: 8px;
+  overflow: hidden;             /* 커진 사진이 틀 밖으로 나가지 않게 자름 */
+}
+.work-photo img {
+  width: 100%;
+  transition: transform 0.4s ease;   /* 짧고 은은하게 */
+}
+.work-photo:hover img {
+  transform: scale(1.05);       /* 마우스를 올리면 살짝 커짐 */
+}
+.work h3 {
+  align-self: end;              /* 제목은 가운데선 위쪽에 */
+  margin: 0 0 20px;
+}
+.work p {
+  align-self: start;            /* 작은 글은 가운데선 아래쪽에 */
+  margin: 0;
+  font-size: 14px;              /* 작은 글 */
+  letter-spacing: 0.15em;       /* 자간 15% */
+  color: #A65A3A;               /* 포인트 */
+}
+
+/* 작업 등장: 처음엔 투명하고 아래에 있다가, 화면에 보이면 올라오며 나타남 */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;  /* 짧고 은은하게 */
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 5. 푸터 */
+.site-footer {
+  padding: 40px 80px;
+  background-color: #2A2724;
+  color: #F5F1EA;
+}
+
+/* 6. 반응형: 화면이 좁아지면 */
+/* 위의 PC용 CSS는 그대로 두고, 폭이 좁을 때 바꿀 것만 덮어씀 */
+@media (max-width: 600px) {
+  .site-header {
+    position: relative;       /* 메뉴를 헤더 바로 아래에 붙이기 위해 */
+    padding: 20px;
+  }
+  section {
+    padding: 80px 20px;       /* 모바일 좌우 20px */
+  }
+  .site-footer {
+    padding: 40px 20px;
+  }
+  /* 모바일 글자 크기 */
+  h1 {
+    font-size: 32px;
+  }
+  h2 {
+    font-size: 28px;
+  }
+  h3 {
+    font-size: 22px;
+  }
+  /* 첫 화면·작업 구역: 휴대폰에서는 배경 사진과 판 없음 */
+  .intro,
+  .works {
+    background-image: none;
+  }
+  .intro {
+    min-height: auto;         /* 휴대폰에서는 원래 높이 */
+  }
+  .works::before {
+    display: none;
+  }
+  /* 작업: 사진 위, 글 아래 */
+  .work {
+    grid-template-columns: 1fr;
+  }
+  .work-photo {
+    grid-row: auto;
+    margin-bottom: 20px;      /* 사진과 글 사이 */
+  }
+  .work h3,
+  .work p {
+    align-self: auto;
+  }
+  /* ☰ 버튼 보이기 */
+  .menu-button {
+    display: block;
+  }
+  /* 메뉴: 평소엔 숨기고, 열리면 위에서 내려옴 */
+  nav {
+    position: absolute;
+    top: 100%;                /* 헤더 바로 아래 */
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 40px;                /* 메뉴 사이 */
+    padding: 20px;
+    background-color: #F5F1EA;        /* DESIGN.md의 배경색 */
+    border-bottom: 1px solid #E2DCD2; /* DESIGN.md의 선 색 */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-20px);
+    transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+  }
+  /* ☰를 눌러 열린 상태 */
+  .site-header.is-open nav {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}
+
+/* ===== 소개 페이지 ===== */
+
+/* 고정 배경 사진 */
+.about-page {
+  padding: 40px;
+  background-image: url("images/work-04.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* 반투명 판: 좁고 길게, 가운데 정렬 */
+.about-panel {
+  width: 60%;
+  min-height: 150vh;
+  margin: 0 auto;
+  padding: 120px 40px;
+  background-color: rgba(245, 241, 234, 0.85);
+  word-break: keep-all;        /* 한글이 단어 중간에서 안 끊기게 */
+}
+
+/* 위쪽: 글은 왼쪽, 사진은 오른쪽 */
+.about-profile {
+  display: flex;
+  gap: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid #E2DCD2;
+}
+.about-info { flex: 1; }
+.about-title { margin: 0; font-size: 36px; line-height: 130%; }
+.about-photo { width: 24%; height: auto; align-self: flex-start; }
+
+/* 작은 글 */
+.about-label {
+  margin-top: 0;
+  font-size: 14px;
+  letter-spacing: 0.15em;
+  color: #A65A3A;
+}
+.resume-intro { margin: 40px 0 20px; }
+.about-text { margin: 0 0 20px; }
+
+/* 아래쪽: 1단 이력 */
+.resume-body { padding-top: 40px; }
+.resume-body p { margin: 0; }
+.resume-section + .resume-section { margin-top: 96px; }   /* 구역 사이 */
+
+/* 구역 제목 + 아래 선 */
+.resume-heading {
+  margin: 0 0 40px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #E2DCD2;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  color: #A65A3A;
+}
+.resume-item + .resume-item { margin-top: 40px; }   /* 회사·수상 사이 */
+
+/* 회사명은 왼쪽, 날짜는 오른쪽 */
+.resume-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+}
+.resume-company { margin: 0; }
+.resume-sub { color: #7A726A; }   /* 날짜, 직함 */
+
+/* 업무 이름과 글머리표 */
+.resume-body .resume-key { margin-top: 20px; color: #A65A3A; }
+.resume-bullets { margin: 0; padding-left: 20px; }
+
+/* 툴·어학: 이름 | 내용 */
+.resume-skills {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: 20px;
+  margin: 0;
+}
+.resume-skills dd { margin: 0; }
+
+/* 학력·자격증: 이름은 왼쪽, 정보는 오른쪽 */
+.resume-list { list-style: none; margin: 0; padding: 0; }
+.resume-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 20px;
+}
+.resume-list li + li { margin-top: 20px; }
+
+/* 휴대폰: 배경 사진과 판 없이, 위아래로 놓기 */
+@media (max-width: 600px) {
+  .about-page { padding: 0; background-image: none; }
+  .about-panel { width: 100%; min-height: auto; padding: 80px 20px; background-color: transparent; }
+  .about-title { font-size: 32px; }
+  .resume-intro { font-size: 22px; }
+  .about-profile { flex-direction: column; gap: 20px; }
+  .about-photo { width: 40%; order: -1; }   /* 사진을 맨 위로 */
+  .resume-skills { grid-template-columns: 1fr; gap: 0; }
+  .resume-skills dd { margin-bottom: 20px; }
+}

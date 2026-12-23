@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> 권선경 | Portfolio </title>
+  <!-- Google Fonts: Noto Serif KR(제목 Bold), Noto Sans KR(본문 Regular) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 1. 헤더: 이름과 메뉴 -->
+  <header class="site-header">
+    <a class="logo" href="#">Portfolio</a>
+    <nav>
+      <a href="#works">PROJECTS</a>
+      <a href="about.html">ABOUT ME</a> <!-- 소개 페이지로 이동 -->
+      <a href="#contact">CONTACT</a>
+    </nav>
+    <!-- ☰ 버튼: 휴대폰에서만 보임 -->
+    <button class="menu-button" type="button" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+    <!-- 2. 첫 화면: 한 줄 소개 -->
+    <section class="intro">
+      <h1>사람을 생각하는 디자인을 합니다</h1>
+      <p>브랜딩과 편집 디자인을 공부하는 권선경입니다.</p>
+    </section>
+
+    <!-- 3. 작업 목록 -->
+    <section id="works" class="works">
+      <h2>작업</h2>
+      <div class="work-list">
+        <article class="work">
+          <div class="work-photo">
+            <img src="images/work-01.png" alt="패키지 디자인">
+          </div>
+          <h3>패키지 디자인</h3>
+          <p>2026 · 패키지 디자인</p>
+        </article>
+        <article class="work">
+          <div class="work-photo">
+            <img src="images/work-02.png" alt="프로덕트 디자인">
+          </div>
+          <h3>프로덕트 디자인</h3>
+          <p>2026 · 프로덕트 디자인</p>
+        </article>
+        <article class="work">
+          <div class="work-photo">
+            <img src="images/work-03.png" alt="프로덕트 디자인">
+          </div>
+          <h3>프로덕트 디자인</h3>
+          <p>2025 · 프로덕트 디자인</p>
+        </article>
+      </div>    </section>
+
+    <!-- 4. 소개 -->
+    <section id="about" class="about">
+      <h2>소개</h2>
+      <p>가톨릭대학교에서 공간디자인을 전공했고, 지금은 (주)범양이엔씨에서 인턴으로 일하고 있습니다.</p>
+    </section>
+  </main>
+
+  <!-- 5. 푸터: 연락처 -->
+  <footer id="contact" class="site-footer">
+    <p>9893lina@naver.com</p>
+    <p>© 2026 권선경</p>
+  </footer>
+<script src="script.js"></script>
+</body>
+</html>
